@@ -1,4 +1,6 @@
 class Game:
+    id_itr = 0
+
     def __init__ (self, length=5, repetition=True):
         self.length = length
         self.repetition = repetition
@@ -6,8 +8,8 @@ class Game:
         self.score = [0, 0]
         self.scores = []
         self.guesses = []
-        import random
-        self.id = int(random.random())
+        Game.id_itr += 1
+        self.id = Game.id_itr
 
 
     def set_number (self, number):
@@ -48,7 +50,7 @@ class Game:
             if guess[i] in number_str:
                 self.score[0] += 1
                 number_str = number_str.replace(guess[i], '', 1)
-                
+
         for i in range (self.length):
             if guess[i] == self.number[i]:
                 self.score[1] += 1
